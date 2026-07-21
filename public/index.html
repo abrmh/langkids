@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌟 LinguoKids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <div id="screen-home" class="screen active">
+    <div class="home-header">
+      <div class="app-title">🌟 LinguoKids</div>
+      <div class="app-sub">Apprends l'anglais et l'arabe en t'amusant !</div>
+    </div>
+    <div class="avatar-row"><div class="avatar">🦊</div></div>
+    <div class="streak-bar">
+      <div class="streak-fire">🔥</div>
+      <div style="flex:1">
+        <div class="streak-text">Série du jour</div>
+        <div class="streak-count" id="streak-display">3 jours</div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);text-align:right">⭐ <span id="stars-display">120</span> étoiles</div>
+    </div>
+    <div style="font-size:15px;font-weight:800;margin-bottom:14px;color:var(--text)">Quelle langue aujourd'hui ?</div>
+    <div class="lang-grid">
+      <div class="lang-card english" onclick="selectLang('en')">
+        <div class="lang-flag">🇬🇧</div>
+        <div class="lang-name" style="color:var(--sky)">English</div>
+        <div class="lang-desc">Anglais • 5 activités</div>
+      </div>
+      <div class="lang-card arabic" onclick="selectLang('ar')">
+        <div class="lang-flag">🇸🇦</div>
+        <div class="lang-name" style="color:var(--coral)">عربي</div>
+        <div class="lang-desc">Arabe • 5 activités</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODE -->
+  <div id="screen-mode" class="screen">
+    <button class="back-btn" onclick="goHome()">← Accueil</button>
+    <div class="screen-title" id="mode-title">Anglais 🇬🇧</div>
+    <div class="screen-sub">Choisis ton activité</div>
+    <div class="mode-grid">
+      <div class="mode-card vocab"  onclick="startVocab()"><div class="mode-icon">📚</div><div class="mode-label">Vocabulaire</div><div class="mode-desc">Apprends des mots</div></div>
+      <div class="mode-card quiz"   onclick="startQuiz()"><div class="mode-icon">🎯</div><div class="mode-label">Quiz</div><div class="mode-desc">Teste-toi !</div></div>
+      <div class="mode-card story"  onclick="startStory()"><div class="mode-icon">📖</div><div class="mode-label">Histoire</div><div class="mode-desc">Lis et choisis</div></div>
+      <div class="mode-card chat"   onclick="startChat()"><div class="mode-icon">🎙️</div><div class="mode-label">Parle à Zara</div><div class="mode-desc">IA vocale en direct</div></div>
+      <div class="mode-card writing" onclick="startWriting()"><div class="mode-icon">✍️</div><div class="mode-label">Écriture</div><div class="mode-desc">Trace les lettres</div></div>
+    </div>
+  </div>
+
+  <!-- VOCAB -->
+  <div id="screen-vocab" class="screen">
+    <button class="back-btn" onclick="showModes()">← Activités</button>
+    <div id="vocab-content"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <button class="back-btn" onclick="showModes()">← Activités</button>
+    <div id="quiz-content"></div>
+  </div>
+
+  <!-- CHAT -->
+  <div id="screen-chat" class="screen">
+    <button class="back-btn" onclick="stopAllAudio(); showModes()">← Activités</button>
+    <div id="chat-content"></div>
+  </div>
+
+  <!-- STORY -->
+  <div id="screen-story" class="screen">
+    <button class="back-btn" onclick="showModes()">← Activités</button>
+    <div id="story-content"></div>
+  </div>
+
+  <!-- WRITING -->
+  <div id="screen-writing" class="screen">
+    <button class="back-btn" onclick="showModes()">← Activités</button>
+    <div id="writing-content"></div>
+  </div>
+
+</div>
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/chat.js"></script>
+<script src="/js/writing.js"></script>
+</body>
+</html>
